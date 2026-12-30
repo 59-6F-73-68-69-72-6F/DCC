@@ -15,6 +15,13 @@ def register_properties():
     wm.playblast_range_synced = bpy.props.BoolProperty(default=False)
     wm.frame_start = bpy.props.IntProperty(name="First Frame", default=1, min=-100)
     wm.frame_end = bpy.props.IntProperty(name="Last Frame", default=250, min=-100)
+    wm.playblast_resolution = bpy.props.IntProperty(
+        name="Resolution Percentage",
+        description="Resolution percentage for the playblast",
+        default=100,
+        min=1,
+        max=100,
+    )
 
     wm.playblast_output_path = bpy.props.StringProperty(
         name="Output Path",
@@ -30,6 +37,7 @@ def unregister_properties():
     del bpy.types.WindowManager.frame_start
     del bpy.types.WindowManager.frame_end
     del bpy.types.WindowManager.playblast_range_synced
+    del bpy.types.WindowManager.playblast_resolution
 
 
 class PLAYBLAST_OT_Create(bpy.types.Operator):
@@ -55,7 +63,7 @@ class PLAYBLAST_OT_Create(bpy.types.Operator):
             return {'CANCELLED'}
 
         logic = PlayblastLogic()
-        logic.make_playblast(output_path, wm.frame_start, wm.frame_end)
+        logic.make_playblast(output_path, wm.frame_start, wm.frame_end, wm.playblast_resolution)
 
         self.report({'INFO'}, f"Playblast saved to {output_path}")
         return {'FINISHED'}
@@ -89,8 +97,11 @@ class PLAYBLAST_PT_Panel(bpy.types.Panel):
             wm.frame_end = wm.frame_start + 1
 
         box = layout.box()
-        row = box.row(align=True)
-        row.prop(wm, "playblast_output_path", text="Folder")
+        row_0 = box.row(align=True)
+        row_0.prop(wm, "playblast_output_path", text="Folder")
+
+        row_1 = box.row(align=True)
+        row_1.prop(wm, "playblast_resolution", text="Resolution")
 
         row_in = box.row(align=True)
         row_in.prop(wm, "frame_start", text="Start")

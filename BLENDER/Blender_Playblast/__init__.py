@@ -6,6 +6,7 @@ user-specified folder. UI lives in the 3D Viewport sidebar under the
 "Animation" tab. Delegates registration to playblast_ui.
 """
 
+
 import sys
 import os
 
@@ -16,7 +17,7 @@ bl_info = {
     "name": "Playblast",
     "author": "Rudy Leti",
     "version": (1, 0, 0),
-    "blender": (5, 0, 0),
+    "blender": (5, 3, 0),
     "location": "View3D > Sidebar > Animation",
     "description": "Quick viewport playblast renderer — saves PNG image sequences.",
     "category": "Animation",
